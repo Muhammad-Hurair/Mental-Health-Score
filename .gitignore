@@ -1,0 +1,13 @@
+# Virtual environment (NEVER upload this to GitHub!)
+qenv/
+venv/
+.venv/
+qenv
+venv
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables & secrets
+.env

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Mental Health Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Mental Health Predictor</h1>
+    <p>Enter a student’s social media use, study routine and lifestyle to get a mental health score predicted by a machine learning model.</p>
+  </header>
+
+  <main>
+    <!-- Each field's name matches the FastAPI field exactly -->
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>👤 Personal Information</legend>
+        <label>Age
+          <input name="Age" type="number" min="10" max="150" step="1" placeholder="e.g. 22" required>
+        </label>
+        <label>Gender
+          <select name="Gender" required>
+            <option value="">Select gender</option>
+            <option>Male</option><option>Female</option>
+          </select>
+        </label>
+        <label>Country
+          <select name="Country" required>
+            <option value="">Select country</option>
+            <option>Pakistan</option><option>India</option><option>USA</option><option>Canada</option>
+            <option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option>
+            <option>Turkey</option><option>France</option><option>Other</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>📱 Social Media Usage</legend>
+        <label>Most used platform
+          <select name="Most_Used_Platform" required>
+            <option value="">Select platform</option>
+            <option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>Snapchat</option>
+            <option>Twitter</option><option>YouTube</option><option>Tiktok</option><option>LINE</option>
+            <option>KakaoTalk</option><option>Vkontakte</option><option>WhatsApp</option><option>WeChat</option>
+          </select>
+        </label>
+        <label>Purpose of use
+          <select name="Purpose_Of_Use" required>
+            <option value="">Select purpose</option>
+            <option>Networking</option><option>Education</option><option>Entertainment</option><option>News</option>
+          </select>
+        </label>
+        <label>Average daily usage (hours)
+          <input name="Avg_Daily_Usage_Hours" type="number" min="0" max="24" step="any" placeholder="e.g. 5.5" required>
+        </label>
+        <label>Daily phone unlocks
+          <input name="Daily_Unlocks" type="number" min="0" step="1" placeholder="e.g. 40" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>🎓 Academic Lifestyle</legend>
+        <label>Academic level
+          <select name="Academic_Level" required>
+            <option value="">Select level</option>
+            <option>Undergraduate</option><option>Graduate</option><option>High School</option>
+          </select>
+        </label>
+        <label>Study hours per day
+          <input name="Study_Hours" type="number" min="0" max="24" step="any" placeholder="e.g. 4" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>💜 Health and Well-being</legend>
+        <label>Physical activity (hours per day)
+          <input name="Physical_Activity_Hours" type="number" min="0" max="24" step="any" placeholder="e.g. 1" required>
+        </label>
+        <label>Sleep (hours per night)
+          <input name="Sleep_Hours_Per_Night" type="number" min="0" max="24" step="any" placeholder="e.g. 7" required>
+        </label>
+        <label>Stress level
+          <select name="Stress_Level" required>
+            <option value="">Select stress level</option>
+            <option>Low</option><option>Medium</option><option>High</option><option>Very High</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <p id="error" role="alert" hidden></p>
+      <button id="submit" type="submit">Predict Mental Health Score</button>
+    </form>
+
+    <aside id="result" aria-live="polite">
+      <h2>Predicted score</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="86"/>
+          <circle id="arc" cx="100" cy="100" r="86" pathLength="100"/>
+        </svg>
+        <output id="score">–</output>
+      </div>
+      <p id="status">Fill in the form to see a prediction.</p>
+      <button id="again" type="button" hidden>Make another prediction</button>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

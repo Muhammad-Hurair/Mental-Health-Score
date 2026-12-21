@@ -1,0 +1,118 @@
+:root {
+  --ink: #232350;
+  --muted: #62648a;
+  --blue: #3b82f6;
+  --purple: #7c5ce0;
+  --bg: #f2f4ff;
+  --card: #fff;
+  --line: #dde0f5;
+  --error: #b42346;
+  --shadow: 0 10px 30px rgba(73, 70, 160, .10);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: Figtree, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  padding: 0 1rem 3rem;
+}
+
+header, main { max-width: 1100px; margin: 0 auto; }
+header { padding: 2.5rem 0 1.5rem; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.15; }
+header p { color: var(--muted); max-width: 60ch; margin-top: .5rem; }
+
+/* Layout: form beside a sticky result card */
+main { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+
+form { display: grid; gap: 1.25rem; }
+
+fieldset, #result {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+}
+/* Float keeps the legend inside the card */
+legend { float: left; width: 100%; grid-column: 1 / -1; font-size: 1.1rem; font-weight: 600; }
+
+label { display: grid; gap: .35rem; font-size: .92rem; font-weight: 500; align-content: end; }
+
+input, select {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 .75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fafaff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124, 92, 224, .25);
+}
+[aria-invalid="true"] { border-color: var(--error); }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: .9rem 1.5rem;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(120deg, #2f6fe0, var(--purple));
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button:disabled { opacity: .7; cursor: wait; }
+
+#error { color: var(--error); background: #fff0f3; padding: .8rem 1rem; border-radius: 10px; }
+
+#result { position: sticky; top: 1rem; padding: 1.5rem; text-align: center; }
+#result h2 { font-size: 1.1rem; }
+#status { color: var(--muted); margin-bottom: 1rem; }
+
+.gauge { position: relative; width: 220px; margin: 1rem auto; }
+.gauge svg { display: block; transform: rotate(-90deg); }
+.gauge circle { fill: none; stroke-width: 16; }
+.track { stroke: #ebe9fb; }
+#arc {
+  stroke: url(#grad);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset 1s ease-out, opacity .2s;
+}
+#score { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; font-weight: 800; }
+
+.loading .gauge svg { animation: spin 1s linear infinite; }
+.loading #arc { opacity: 1; stroke-dashoffset: 75; transition: none; }
+.done #score { animation: pop .6s ease-out; }
+
+@keyframes spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+
+@media (max-width: 820px) {
+  main { grid-template-columns: 1fr; }
+  #result { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
