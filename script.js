@@ -1,4 +1,4 @@
-const API_URL = "https://mental-health-score-nzev.onrender.com";
+const API_URL = "http://127.0.0.1:8000/predict";
 
 // Gauge maximum. This model's predictions fall on roughly a 0-10 scale.
 const MAX_SCORE = 10;
